@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><h1>دخول المؤسس</h1>
+<p class="muted">هذه الصفحة مخصصة لإدارة الاعتراضات فقط.</p>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>الرمز السري<input type="password" name="password" required autocomplete="current-password"></label>
+<button type="submit">دخول</button></form></section>{% endblock %}

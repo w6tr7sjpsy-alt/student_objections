@@ -1,0 +1,7 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام اعتراضات الطلبة</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body><header><a href="/">نظام اعتراضات الطلبة</a><nav><a href="/">تقديم اعتراض</a><a href="/admin/login">دخول المؤسس</a></nav></header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}
+<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main><footer>نظام إلكتروني لاستقبال ومتابعة اعتراضات الطلبة</footer></body></html>

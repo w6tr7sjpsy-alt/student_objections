@@ -1,0 +1,6 @@
+Flask>=3.0,<4.0
+gunicorn
+.venv/
+__pycache__/
+.env
+objections.db

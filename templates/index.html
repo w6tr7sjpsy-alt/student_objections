@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>تقديم اعتراض على درجة</h1><p>اختر المادة ونوع الدرجة، ثم املأ بياناتك وسبب الاعتراض.</p></section>
+<form class="panel" method="post" action="/submit">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<div class="grid">
+<label>اسم الطالب *<input name="student_name" required maxlength="120"></label>
+<label>الرقم الجامعي *<input name="student_number" required maxlength="40"></label>
+<label>القسم *<input name="department" required maxlength="100"></label>
+<label>المرحلة *<input name="stage" required maxlength="40" placeholder="مثلاً: الثانية"></label>
+<label>المادة *
+<select name="subject" required><option value="">اختر المادة</option>{% for s in subjects %}<option>{{ s }}</option>{% endfor %}</select></label>
+<label>نوع الاعتراض *
+<select name="objection_type" required><option value="">اختر نوع الدرجة</option>{% for t in types %}<option>{{ t }}</option>{% endfor %}</select></label>
+<label>الدرجة المسجلة *<input name="recorded_grade" required maxlength="30" placeholder="مثلاً: 7 من 10"></label>
+<label>الدرجة التي تراها مستحقة *<input name="claimed_grade" required maxlength="30" placeholder="مثلاً: 9 من 10"></label>
+</div>
+<label>سبب الاعتراض *<textarea name="reason" required maxlength="2000" rows="4"></textarea></label>
+<label>ملاحظات إضافية<textarea name="notes" maxlength="2000" rows="3"></textarea></label>
+<p class="hint">* الحقول المطلوبة. أرسل اعتراضاً منفصلاً لكل مادة أو نوع درجة.</p>
+<button type="submit">إرسال الاعتراض</button>
+</form>{% endblock %}
